@@ -4,4 +4,6 @@ Due to online media like YouTube often changing their web page structure, someti
 
 Usually, upgrading yt-dlp to the latest version can resolve this issue. 
 
+If it still doesn't work, try using the `C-u` prefix before executing `org-media-note-play-smart`. This will force playing from the beginning.
+
 ref: [#14599](https://github.com/mpv-player/mpv/issues/14599)
