@@ -1,0 +1,19 @@
+*  youtube
+#+BEGIN_SRC emacs-lisp
+(add-to-list 'org-media-note-mpv-online-website-options-alist
+             '("\\(youtube\\.com\\|youtu\\.be\\)"
+              ;; best audio and best video that is 4K or lower, not using the av01 codec.
+              "--ytdl-format=bestvideo[height<=?2160][vcodec!=?av01]+bestaudio/best"
+              ;; download both automatically generated and manually created subtitles.
+              "--ytdl-raw-options=write-subs=,write-auto-subs=,sub-langs=\"en,zh-Hans\",no-simulate=,skip-download=,cookies-from-browser=firefox"))
+#+END_SRC
+*  bilibili
+
+Install [[https://github.com/UlyssesZh/yt-dlp-danmaku/][UlyssesZh/yt-dlp-danmaku]] to load danmaku:
+#+BEGIN_SRC emacs-lisp
+(add-to-list 'org-media-note-mpv-online-website-options-alist
+             '("bilibili\\.com"
+               ;; download subtitles and danmaku
+               "--ytdl-raw-options=use-postprocessor=danmaku:when=before_dl,write-subs=,sub-langs=all,all-subs=,no-simulate=,skip-download=,cookies-from-browser=chrome"))
+
+#+END_SRC
